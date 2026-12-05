@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Keyflow is a focused typing speed test. Practice, measure your progress, and build a better rhythm.">
+  <title>Keyflow — Typing Speed Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeLink" aria-label="Keyflow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8 14.5 11 9h18l3 5.5v13a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-13Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M13 16h3m4 0h3m4 0h1M13 21h3m4 0h3m4 0h1M13 26h3m4 0h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m22 3-5 8h5l-3 6 9-10h-6l2-4Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>keyflow<span>.</span></strong><small>Typing Speed Lab</small></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="nav-button active" data-screen="home">Practice</button>
+        <button class="nav-button" data-screen="history">Progress</button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="local-indicator"><span></span> Saved on this device</span>
+        <label class="sr-only" for="accentSelect">Choose accent color</label>
+        <select class="accent-select" id="accentSelect" aria-label="Choose accent color" title="Choose accent color">
+          <option value="mint">Mint</option>
+          <option value="violet">Violet</option>
+          <option value="blue">Ocean</option>
+          <option value="coral">Coral</option>
+        </select>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">☼</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="screen home-screen active" id="homeScreen">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A QUIETER WAY TO GET FASTER</div>
+          <h1>Find your <span>flow.</span></h1>
+          <p>Build speed one keystroke at a time.<br class="desktop-break"> No pressure. Just progress.</p>
+          <div class="hero-proof"><span>⌁</span> Focused practice <i></i> Personal progress <i></i> No account needed</div>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-heading">
+            <div><p class="section-kicker">YOUR NEXT SESSION</p><h2>Set your practice</h2></div>
+            <div class="keyboard-art" aria-hidden="true">⌨</div>
+          </div>
+
+          <div class="setting-group">
+            <label class="field-label">Practice mode</label>
+            <div class="option-grid mode-options" role="group" aria-label="Practice mode">
+              <button class="option-card selected" type="button" data-mode="time" aria-pressed="true">
+                <span class="option-icon">◷</span><span class="option-title">Time</span><span class="option-description">Practice against the clock</span>
+              </button>
+              <button class="option-card" type="button" data-mode="words" aria-pressed="false">
+                <span class="option-icon">Aa</span><span class="option-title">Words</span><span class="option-description">Reach a word target</span>
+              </button>
+              <button class="option-card" type="button" data-mode="quote" aria-pressed="false">
+                <span class="option-icon">“ ”</span><span class="option-title">Quote</span><span class="option-description">Type a complete passage</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="setting-group">
+              <label class="field-label" for="settingSelect" id="settingLabel">Test duration</label>
+              <select id="settingSelect">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="60" selected>60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="300">5 minutes</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="field-label" for="difficultySelect">Text difficulty</label>
+              <select id="difficultySelect">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="primary-button start-button" id="startButton" type="button">
+            <span>Start typing</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="setup-footnote"><span>●</span> Your results stay in this browser. No account required.</p>
+        </div>
+
+        <div class="home-highlights">
+          <article><span class="highlight-icon">⌁</span><div><strong>Find your rhythm</strong><p>A calm space built around the keyboard.</p></div></article>
+          <article><span class="highlight-icon">↗</span><div><strong>See real progress</strong><p>Track speed and accuracy over time.</p></div></article>
+          <article><span class="highlight-icon">✳</span><div><strong>Practice your way</strong><p>Choose a quick sprint or a longer session.</p></div></article>
+        </div>
+        <section class="growth-grid" aria-label="Your practice goals and preferences">
+          <article class="panel growth-panel">
+            <div class="panel-heading"><div><p class="section-kicker">BUILD A HABIT</p><h2>Daily practice goal</h2></div><span class="growth-icon">◎</span></div>
+            <div class="goal-summary"><strong id="dailyGoalProgress">0 / 10 min</strong><span id="dailyGoalPercent">0%</span></div><p class="streak-line"><span>🔥</span> <strong id="currentStreak">0-day streak</strong></p>
+            <div class="goal-track" role="progressbar" aria-label="Daily practice goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dailyGoalBar"><span id="dailyGoalFill"></span></div>
+            <label class="field-label" for="dailyGoalSelect">Daily target</label>
+            <select id="dailyGoalSelect" class="wide-select">
+              <option value="5">5 minutes</option><option value="10" selected>10 minutes</option>
+              <option value="15">15 minutes</option><option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+            <p class="panel-note" id="dailyGoalMessage">A small, consistent session is a good start.</p>
+          </article>
+          <article class="panel growth-panel">
+            <div class="panel-heading"><div><p class="section-kicker">YOUR MILESTONES</p><h2>Achievements</h2></div><span class="growth-icon">✧</span></div>
+            <div class="achievement-list" id="achievementList" aria-live="polite"></div>
+            <p class="panel-note">Achievements are calculated locally from your saved sessions.</p>
+          </article>
+        </section>
+        <section class="panel preferences-panel" aria-labelledby="preferencesTitle">
+          <div class="panel-heading"><div><p class="section-kicker">MAKE IT YOURS</p><h2 id="preferencesTitle">Practice preferences</h2></div><span class="growth-icon">⚙</span></div>
+          <div class="preferences-grid">
+            <div class="setting-group"><label class="field-label" for="typingFontSize">Typing text size</label>
+              <select id="typingFontSize"><option value="14">Compact</option><option value="16" selected>Comfortable</option><option value="18">Large</option><option value="21">Extra large</option></select>
+            </div>
+            <div class="setting-group"><label class="field-label" for="caretStyle">Typing caret</label>
+              <select id="caretStyle"><option value="line" selected>Line</option><option value="block">Block</option><option value="underline">Underline</option></select>
+            </div>
+            <label class="preference-toggle"><input id="soundEnabled" type="checkbox"><span><strong>Sound feedback</strong><small>Soft sound on session completion</small></span></label>
+            <label class="preference-toggle"><input id="reducedEffects" type="checkbox"><span><strong>Reduce visual effects</strong><small>Use calmer transitions and effects</small></span></label>
+          </div>
+          <p class="panel-note">Preferences are saved in this browser. No account or server is required.</p>
+        </section>
+      </section>
+
+      <section class="screen practice-screen" id="practiceScreen" aria-label="Typing session">
+        <div class="practice-topline">
+          <button class="text-button" id="exitPracticeButton" type="button">← Exit session</button>
+          <div class="session-label"><span class="live-dot"></span><span id="sessionStateLabel">READY WHEN YOU ARE</span></div>
+          <div class="practice-controls"><button class="text-button" id="pauseButton" type="button" aria-pressed="false">Pause ‖</button><button class="text-button" id="restartButton" type="button">Restart ↻</button></div>
+        </div>
+
+        <div class="live-metrics">
+          <article class="live-metric main-metric"><span class="metric-label">WPM</span><strong id="wpmValue">0</strong><span class="metric-hint">words per minute</span></article>
+          <article class="live-metric"><span class="metric-label">ACCURACY</span><strong id="accuracyValue">100<span class="metric-unit">%</span></strong></article>
+          <article class="live-metric"><span class="metric-label">ERRORS</span><strong id="errorsValue">0</strong></article>
+          <article class="live-metric"><span class="metric-label" id="timerLabel">TIME LEFT</span><strong id="timerValue">01:00</strong></article>
+        </div>
+
+        <div class="progress-track" aria-label="Session progress"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="typing-card" id="typingCard">
+          <div class="typing-card-header">
+            <span class="typing-mode-badge" id="activeModeLabel">TIME · 60S</span>
+            <span class="typing-status" id="typingStatus">Click the typing area to begin</span>
+          </div>
+          <div class="typing-stage" id="typingStage">
+            <div class="typing-text" id="typingText" aria-hidden="true"></div>
+            <textarea id="typingInput" class="typing-capture" aria-label="Type the displayed text here" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" disabled></textarea>
+            <button class="start-overlay" id="focusStartButton" type="button"><span class="start-overlay-icon">↵</span><span>Click here or press any key to start</span></button>
+            <div class="pause-overlay" id="pauseOverlay" hidden>
+              <div class="pause-overlay-card"><span class="pause-symbol">Ⅱ</span><h3>Take a breath.</h3><p>Your timer is paused. Your progress is safe.</p><button class="primary-button" id="resumeOverlayButton" type="button">Resume typing <span>↵</span></button><small>Shortcut: Ctrl / ⌘ + P</small></div>
+            </div>
+          </div>
+          <div class="typing-card-footer">
+            <span><kbd>Esc</kbd> Exit</span><span><kbd>Ctrl</kbd> + <kbd>R</kbd> Restart</span><span><kbd>Ctrl</kbd> + <kbd>P</kbd> Pause</span><span id="textSource">Preparing text…</span>
+          </div>
+        </div>
+
+        <div class="practice-bottom">
+          <p class="focus-note"><span>✳</span> Steady and accurate beats rushed and messy.</p>
+          <button class="subtle-button" id="finishEarlyButton" type="button">Finish test</button>
+        </div>
+        <p class="screen-message" id="practiceMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen">
+        <div class="result-heading">
+          <div class="eyebrow left"><span class="eyebrow-dot"></span> SESSION COMPLETE</div>
+          <h1>Your rhythm, <span>measured.</span></h1>
+          <p id="resultSubtitle">Every session is a step forward.</p>
+        </div>
+
+        <div class="result-hero-card">
+          <div class="result-primary">
+            <span class="metric-label">TYPING SPEED</span>
+            <div><strong id="finalWpm">0</strong><span>WPM</span></div>
+            <p id="resultComparison">Your session is saved on this device.</p>
+          </div>
+          <div class="result-secondary">
+            <div><span>Accuracy</span><strong id="finalAccuracy">100%</strong></div>
+            <div><span>Correct characters</span><strong id="finalCorrect">0</strong></div>
+            <div><span>Incorrect characters</span><strong id="finalErrors">0</strong></div>
+            <div><span>Practice time</span><strong id="finalDuration">0s</strong></div>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="section-kicker">SESSION PERFORMANCE</p><h2>Speed over time</h2></div><span class="chart-legend"><span></span> WPM</span></div>
+            <div id="resultChart" class="chart-wrap"><p class="empty-chart">Your speed graph will appear here.</p></div>
+          </article>
+          <article class="panel session-panel">
+            <p class="section-kicker">SESSION DETAILS</p><h2>A little more insight</h2>
+            <div class="detail-row"><span>Practice mode</span><strong id="resultMode">Time</strong></div>
+            <div class="detail-row"><span>Difficulty</span><strong id="resultDifficulty">Medium</strong></div>
+            <div class="detail-row"><span>Characters typed</span><strong id="finalCharacters">0</strong></div>
+            <div class="detail-row"><span>Personal best</span><strong id="finalBestWpm">0 WPM</strong></div>
+          </article>
+        </div>
+        <article class="panel result-insights">
+          <div class="panel-heading"><div><p class="section-kicker">LEARN FROM THIS SESSION</p><h2>Typing insights</h2></div><span class="growth-icon">⌁</span></div>
+          <div class="insight-grid">
+            <div><span>Correct characters</span><strong id="insightCorrect">0</strong></div>
+            <div><span>Incorrect characters</span><strong id="insightIncorrect">0</strong></div>
+            <div><span>Session duration</span><strong id="insightDuration">0 sec</strong></div>
+            <div><span>Practice feedback</span><strong id="insightFeedback">Keep going</strong></div>
+          </div>
+          <p class="panel-note" id="insightMessage">Accuracy grows with steady, intentional practice.</p><div class="missed-keys-row"><span>Most missed keys</span><strong id="missedKeys">None yet</strong></div>
+        </article>
+        <div class="result-actions">
+          <button class="primary-button" id="tryAgainButton" type="button">Try again <span>↻</span></button>
+          <button class="secondary-button" id="homeButton" type="button">Back to practice</button>
+          <button class="secondary-button" id="viewHistoryButton" type="button">View progress ↗</button>
+          <button class="secondary-button" id="shareResultButton" type="button">Share result ↗</button>
+        </div>
+      </section>
+
+      <section class="screen history-screen" id="historyScreen">
+        <div class="history-heading">
+          <div><div class="eyebrow left"><span class="eyebrow-dot"></span> YOUR PERSONAL RECORD</div><h1>Progress, <span>not perfection.</span></h1><p>Your sessions are saved locally in this browser.</p></div>
+          <button class="secondary-button" id="historyHomeButton" type="button">← Practice</button>
+        </div>
+
+        <div class="history-stats">
+          <article class="history-stat"><span>SESSIONS</span><strong id="historySessions">0</strong><small>Completed tests</small></article>
+          <article class="history-stat"><span>BEST SPEED</span><strong id="historyBest">0 <em>WPM</em></strong><small>Personal best</small></article>
+          <article class="history-stat"><span>AVERAGE SPEED</span><strong id="historyAverage">0 <em>WPM</em></strong><small>Across sessions</small></article>
+          <article class="history-stat"><span>AVG. ACCURACY</span><strong id="historyAccuracy">0<em>%</em></strong><small>Typing precision</small></article>
+        </div>
+
+        <article class="panel history-chart-panel">
+          <div class="panel-heading"><div><p class="section-kicker">YOUR JOURNEY</p><h2>Speed history</h2></div><span class="chart-legend"><span></span> WPM</span></div>
+          <div id="historyChart" class="chart-wrap"><p class="empty-chart">Complete a test to see your progress.</p></div>
+        </article>
+
+        <article class="panel keyboard-heatmap-panel">
+          <div class="panel-heading"><div><p class="section-kicker">PRACTICE PATTERNS</p><h2>Keyboard accuracy map</h2></div><span class="chart-legend"><span></span> More errors = stronger tint</span></div>
+          <div id="keyboardHeatmap" class="keyboard-heatmap" aria-label="Keyboard heatmap showing characters most often mistyped"></div>
+          <p class="panel-note">This map uses the expected character at positions where a mistake occurred. It is a practice aid, not a measure of typing ability.</p>
+        </article>
+        <article class="panel history-table-panel">
+          <div class="panel-heading"><div><p class="section-kicker">RECENT SESSIONS</p><h2>Your practice log</h2></div><div class="history-tools"><label class="sr-only" for="historyModeFilter">Filter sessions by mode</label><select id="historyModeFilter" aria-label="Filter sessions by mode"><option value="all">All modes</option><option value="time">Time</option><option value="words">Words</option><option value="quote">Quote</option></select><button class="text-button" id="exportHistoryButton" type="button">Export CSV ↓</button><button class="text-button danger-text" id="clearHistoryButton" type="button">Clear history</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th>DATE</th><th>MODE</th><th>SPEED</th><th>ACCURACY</th><th>DIFFICULTY</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+          <div class="history-empty" id="historyEmpty"><span>⌁</span><h3>Your story starts here.</h3><p>Complete a typing test and your results will appear here.</p><button class="secondary-button" id="emptyHistoryStartButton" type="button">Start your first test</button></div>
+        </article>
+        <p class="privacy-note">History is stored in this browser only. Clearing browser site data may remove it.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="profile-block">
+        <img class="profile-photo" src="https://github.com/shahinalam-dev.png" alt="Md. Shahin Alam profile photo" loading="lazy" referrerpolicy="no-referrer">
+        <div><strong>Build by Md. Shahin Alam</strong><span>Junior Software Engineer · Build · Learn · Grow</span></div>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/shahinalam-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          <span><strong>GitHub</strong><small>/shahinalam-dev</small></span>
+        </a>
+        <a href="https://www.linkedin.com/in/shahinalamdev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18.5H5V9h3v9.5ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 18.5h-3v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7h-3V9h2.88v1.3h.04c.4-.75 1.38-1.54 2.84-1.54C18.47 8.76 19 10.7 19 13.22v5.28Z"/></svg>
+          <span><strong>LinkedIn</strong><small>/in/shahinalamdev</small></span>
+        </a>
+      </div>
+      <div class="footer-note"><span>Made for focus.</span><strong>Build by Md. Shahin Alam</strong><small>Keyflow · Typing Speed Lab</small></div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
